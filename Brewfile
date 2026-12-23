@@ -2,6 +2,7 @@
 
 # Development
 brew "bash"
+brew "bat"
 brew "duckdb"
 brew "fzf"
 brew "gh"
@@ -16,6 +17,8 @@ brew "zsh"
 brew "zsh-autosuggestions"
 brew "zsh-syntax-highlighting"
 brew "uv"
+brew "prek"
+brew "fd"
 
 # Apps
 cask "docker-desktop"
@@ -28,9 +31,10 @@ cask "slack"
 cask "sublime-text"
 cask "spotify"
 cask "visual-studio-code"
-cask "antigravity"
+# cask "antigravity"
 cask "whatsapp"
 cask "firefox"
+cask "claude-code"
 
 # Fonts (Modernized for Homebrew Cask)
 cask "font-jetbrains-mono-nerd-font"
@@ -38,7 +42,3 @@ cask "font-fira-code-nerd-font"
 cask "font-hack-nerd-font"
 cask "font-barlow"
 cask "font-lato"
-cask "font-open-sans"
-cask "font-roboto"
-cask "font-ubuntu"
-cask "font-source-code-pro"
