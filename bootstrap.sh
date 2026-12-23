@@ -1,47 +1,29 @@
 #!/usr/bin/env bash
 
-# 1. Get the directory of this script
-export DOTFILES_DIR=$(pwd)
+# 1. Go to the directory of this script, wherever it's run from
+cd "$(dirname "${BASH_SOURCE[0]}")" || exit 1
+DOTFILES_DIR="$(pwd)"
 
-# 2. Update the repo
+# 2. Ask before changing anything
+read -p "This will update and link your config. Proceed? (y/n) " -n 1
+echo ""
+[[ $REPLY =~ ^[Yy]$ ]] || exit 0
+
+# 3. Update the repo
 echo "📥 Pulling latest changes..."
-git pull origin main;
+git pull origin main
 
-# 3. Run the brew script
+# 4. Run the brew script
 if [ -f "./brew.sh" ]; then
     echo "🍺 Running Homebrew setup..."
-    source ./brew.sh
+    bash ./brew.sh || echo "⚠️  Homebrew setup had problems, continuing..."
 fi
 
-# 4. The Sync Function
-function doIt() {
-    echo "⚙️  Syncing files to home directory..."
+# 5. Link the config files, so edits in the repo are instant
+echo "🔗 Linking config files..."
+mkdir -p ~/.config/ghostty
+ln -sf "$DOTFILES_DIR/zshrc" ~/.zshrc
+ln -sf "$DOTFILES_DIR/.gitconfig" ~/.gitconfig
+ln -sf "$DOTFILES_DIR/ghostty/config" ~/.config/ghostty/config
 
-    mkdir -p ~/.config/ghostty
-
-    # RSYNC for general files
-    rsync --exclude ".git/" \
-        --exclude ".DS_Store" \
-        --exclude "bootstrap.sh" \
-        --exclude "brew.sh" \
-        --exclude "Brewfile" \
-        --exclude "README.md" \
-        --exclude "zshrc" \
-        --exclude "ghostty/" \
-        -avh --no-perms . ~;
-
-    # FORCE SYMLINKS for the important stuff
-    # This ensures your  edits in the repo are instant
-    ln -sf "$DOTFILES_DIR/zshrc" ~/.zshrc
-    ln -sf "$DOTFILES_DIR/ghostty/config" ~/.config/ghostty/config
-
-    echo "✅ Setup complete! Welcome back, Lars."
-    source ~/.zshrc
-}
-
-# Confirmation
-read -p "This will sync your config. Proceed? (y/n) " -n 1;
-echo "";
-if [[ $REPLY =~ ^[Yy]$ ]]; then
-    doIt;
-fi;
+echo "✅ Setup complete! Open a new terminal window to load your config."

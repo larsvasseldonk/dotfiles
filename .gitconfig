@@ -1,3 +1,7 @@
+[user]
+	name = Lars
+	email = lars.van.asseldonk@hotmail.com
+
 [alias]
 
 	# View the current working tree status using the short format.

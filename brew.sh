@@ -2,7 +2,7 @@
 
 set -e
 
-# Shared functions
+cd "$(dirname "${BASH_SOURCE[0]}")"
 
 pretty_print() {
     printf "\n%b\n" "$1"
@@ -14,16 +14,14 @@ if ! command -v brew &>/dev/null; then
     pretty_print "💁‍♀️ Installing Homebrew..."
     /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 
-    if ! grep -qs "recommended by brew doctor" ~/.zshrc; then
-        pretty_print "💁‍♀️ Put Homebrew location earlier in PATH..."
-        printf '\n# recommended by brew doctor\n' >> ~/.zshrc
-        printf 'export PATH="/usr/local/bin:$PATH"\n' >> ~/.zshrc
-        export PATH="/usr/local/bin:$PATH"
+    # Apple Silicon uses /opt/homebrew, Intel uses /usr/local
+    BREW_BIN="/opt/homebrew/bin/brew"
+    [ -x "$BREW_BIN" ] || BREW_BIN="/usr/local/bin/brew"
 
-        # These commands are to add Homebrew to your PATH:
-        echo '# Set PATH, MANPATH, etc., for Homebrew.' >> ~/.zprofile
-        echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> ~/.zprofile
-        eval "$(/opt/homebrew/bin/brew shellenv)"
+    # Make brew available now and in new terminals
+    eval "$("$BREW_BIN" shellenv)"
+    if ! grep -qs "brew shellenv" ~/.zprofile; then
+        printf '\n# Set PATH, MANPATH, etc., for Homebrew.\neval "$(%s shellenv)"\n' "$BREW_BIN" >> ~/.zprofile
     fi
 else
     pretty_print "🙆‍♀️ You already have Homebrew installed... good job!"
@@ -37,7 +35,7 @@ brew update
 # Installing essentials
 
 pretty_print "💁‍♀️ Installing essentials..."
-brew bundle
+brew bundle || pretty_print "⚠️  Some items failed to install, see above. Continuing..."
 
 # Installing UV tools
 
