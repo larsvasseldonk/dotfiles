@@ -1,0 +1,9 @@
+version: 2
+updates:
+  - package-ecosystem: "pre-commit"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    groups:
+      hooks:
+        patterns: ["*"]  # One pull request for all updates
