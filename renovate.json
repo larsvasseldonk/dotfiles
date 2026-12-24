@@ -5,5 +5,6 @@
     ":enablePreCommit",
     "group:allNonMajor",
     "schedule:monthly"
-  ]
+  ],
+  "mode": "full"
 }
