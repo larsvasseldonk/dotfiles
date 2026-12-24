@@ -24,16 +24,16 @@ repos:
       - id: beautysh  # Format Shell scripts
         additional_dependencies: [setuptools]
   - repo: https://github.com/sqlfluff/sqlfluff
-    rev: 4.1.0
+    rev: 4.6.1
     hooks:
       - id: sqlfluff-fix  # Fix SQL files
       - id: sqlfluff-lint  # Lint SQL files
   - repo: https://github.com/igorshubovych/markdownlint-cli
-    rev: v0.48.0
+    rev: v0.50.1
     hooks:
       - id: markdownlint-fix  # Fix Markdown files
       - id: markdownlint  # Lint Markdown files
   - repo: https://github.com/astral-sh/uv-pre-commit
-    rev: 0.11.8
+    rev: 0.14.0
     hooks:
       - id: uv-lock  # Keep uv.lock in sync with pyproject.toml
