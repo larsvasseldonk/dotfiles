@@ -5,6 +5,5 @@
     ":enablePreCommit",
     "group:allNonMajor",
     "schedule:monthly"
-  ],
-  "forkProcessing": "enabled"
+  ]
 }
